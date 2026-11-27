@@ -12,7 +12,7 @@
     <string name="status_active">The module is active. Your choice applies from the next incoming call.</string>
     <string name="status_connected">Connected to Vector. Your choice applies from the next incoming call.</string>
     <string name="status_restart">The module is turned on in Vector but hasn\'t loaded yet. Restart the phone once. Your choice is saved.</string>
-    <string name="status_stale">An older version of the module is running. Restart the phone to load this one. Your choice applies from the next incoming call either way.</string>
+    <string name="status_stale">An older version of the module is running. Restart the phone to load this one.</string>
     <string name="status_failed">Vector couldn\'t load the module. Restart the phone; if this stays, check the Vector logs.</string>
     <string name="status_not_connected">Vector isn\'t connected to this app. Turn the module on in Vector, then restart the phone. Your choice is saved and used once the module is active.</string>
 </resources>
