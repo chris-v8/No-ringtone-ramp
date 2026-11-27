@@ -5,3 +5,7 @@
 -keep,allowoptimization,allowobfuscation public class * extends io.github.libxposed.api.XposedModule {
     public <init>();
 }
+
+# The libxposed service library is compiled against androidx.annotation, which this app doesn't include.
+# The annotations are only used at compile time.
+-dontwarn androidx.annotation.**
