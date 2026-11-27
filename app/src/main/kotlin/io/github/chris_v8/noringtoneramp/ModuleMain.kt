@@ -3,13 +3,14 @@
 
 package io.github.chris_v8.noringtoneramp
 
-import android.content.SharedPreferences
 import android.media.Ringtone
 import android.os.Handler
 import android.util.Log
 import io.github.libxposed.api.XposedInterface.ExceptionMode
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
+import java.io.FileInputStream
+import java.io.FileNotFoundException
 import java.lang.reflect.Field
 import java.util.Collections
 import java.util.WeakHashMap
@@ -24,17 +25,14 @@ import java.util.WeakHashMap
  * 4 steps at 2 to 8. `mFadeUpUsed` is cleared again when the ringer stops. No setting turns this off; the Android
  * "ramping ringer" (`apply_ramping_ringer`) is a separate feature and is already off on ColorOS.
  *
- * When the user has chosen to turn ramping off, the hook marks the fade-in as already done before ColorOS's method
- * runs, so the ringtone keeps its normal full volume. Everything else in that method (vibration, VIP contacts,
- * repeating the ringtone) runs unchanged. With "leave as is" chosen, or on any error, ColorOS's code runs as before.
+ * While the module's switch is on, the hook marks the fade-in as already done before ColorOS's method runs, so the
+ * ringtone keeps its normal full volume. Everything else in that method (vibration, VIP contacts, repeating the
+ * ringtone) runs unchanged. With the switch off, or on any error, ColorOS's code runs as before.
  */
 class ModuleMain : XposedModule() {
 
     /** Telecom class loaders already hooked. Normally Telecom is loaded once per boot. */
     private val hookedLoaders: MutableSet<ClassLoader> = Collections.newSetFromMap(WeakHashMap())
-
-    @Volatile
-    private var settings: SharedPreferences? = null
 
     override fun onPackageReady(param: PackageReadyParam) {
         if (param.packageName != TELECOM_PACKAGE) return
@@ -46,8 +44,6 @@ class ModuleMain : XposedModule() {
         } catch (t: Throwable) {
             log(Log.ERROR, LOG_TAG, "Could not install the hook; the ringtone keeps fading in", t)
         }
-        // Read the settings once now, so the first call doesn't have to wait for them.
-        readSettings()
     }
 
     private fun hookFadeIn(classLoader: ClassLoader) {
@@ -67,6 +63,7 @@ class ModuleMain : XposedModule() {
             .intercept { chain ->
                 val self = chain.thisObject
                 // mFadeUpUsed is false only on the first run for a call, so the setting is read once per call.
+                // That is a binder call to Vector and a one-byte read, on Telecom's ringtone thread.
                 if (!fadeUpUsed.getBoolean(self) && isRampOff()) {
                     fadeUpUsed.setBoolean(self, true)
                     log(Log.INFO, LOG_TAG, "Incoming call rings at the set volume (fade-in skipped)")
@@ -76,18 +73,18 @@ class ModuleMain : XposedModule() {
         log(Log.INFO, LOG_TAG, "Hooked ${player.name}.${handleRepeat.name}")
     }
 
-    /** The user's choice. If Vector can't give us the settings, ColorOS's fade-in stays. */
-    private fun isRampOff(): Boolean {
-        val prefs = settings ?: readSettings() ?: return false
-        return prefs.getBoolean(Settings.RAMP_OFF, Settings.RAMP_OFF_DEFAULT)
-    }
-
-    private fun readSettings(): SharedPreferences? = try {
-        // Vector keeps these in memory and updates them when the settings screen changes them.
-        getRemotePreferences(Settings.GROUP).also { settings = it }
+    /**
+     * The user's choice, read fresh so a change in the settings screen applies to the next call. Until the settings
+     * screen has saved a choice, the module's default applies. If Vector can't be asked, ColorOS's fade-in stays.
+     */
+    private fun isRampOff(): Boolean = try {
+        openRemoteFile(Settings.FILE).use { file -> FileInputStream(file.fileDescriptor).read() }
+            .let { if (it == -1) Settings.RAMP_OFF_DEFAULT else it != Settings.OFF.code }
+    } catch (_: FileNotFoundException) {
+        Settings.RAMP_OFF_DEFAULT
     } catch (t: Throwable) {
-        log(Log.WARN, LOG_TAG, "Could not read the settings; the ringtone keeps fading in", t)
-        null
+        log(Log.WARN, LOG_TAG, "Could not read the setting; the ringtone keeps fading in", t)
+        false
     }
 
     private companion object {

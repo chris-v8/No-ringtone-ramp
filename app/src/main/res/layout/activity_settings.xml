@@ -40,7 +40,7 @@
             <!-- One list item: title, what "on" and "off" do, switch at the end.
                  Tapping anywhere on the row flips the switch. -->
             <LinearLayout
-                android:id="@+id/ramping_row"
+                android:id="@+id/module_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
@@ -60,7 +60,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/ramping"
+                        android:text="@string/module_switch"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:textColor="?attr/colorOnSurface" />
 
@@ -68,7 +68,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="@string/ramping_on_summary"
+                        android:text="@string/module_switch_on"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -76,14 +76,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="@string/ramping_off_summary"
+                        android:text="@string/module_switch_off"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
                         android:textColor="?attr/colorOnSurfaceVariant" />
                 </LinearLayout>
 
                 <!-- The row reads out the title and description, so the switch itself is skipped by screen readers. -->
                 <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/ramping"
+                    android:id="@+id/module_switch"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:importantForAccessibility="no" />

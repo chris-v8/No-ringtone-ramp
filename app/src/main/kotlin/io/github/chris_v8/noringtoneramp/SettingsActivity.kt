@@ -21,7 +21,7 @@ class SettingsActivity : AppCompatActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val onServiceChanged: () -> Unit = { showStatus() }
-    private lateinit var ramping: MaterialSwitch
+    private lateinit var moduleSwitch: MaterialSwitch
     private lateinit var status: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,22 +29,22 @@ class SettingsActivity : AppCompatActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
-        ramping = findViewById(R.id.ramping)
+        moduleSwitch = findViewById(R.id.module_switch)
         status = findViewById(R.id.status)
 
-        // The switch shows ColorOS's ramping: on means the ringtone fades in, as without the module.
-        ramping.isChecked = !Choice.rampOff
-        ramping.setOnCheckedChangeListener { _, isChecked -> Choice.rampOff = !isChecked }
+        // On: the module skips ColorOS's fade-in. Off: the ringtone fades in, as without the module.
+        moduleSwitch.isChecked = Choice.rampOff
+        moduleSwitch.setOnCheckedChangeListener { _, isChecked -> Choice.rampOff = isChecked }
 
-        val row = findViewById<View>(R.id.ramping_row)
-        row.setOnClickListener { ramping.toggle() }
+        val row = findViewById<View>(R.id.module_row)
+        row.setOnClickListener { moduleSwitch.toggle() }
         // Screen readers announce the row as one switch with its title, both descriptions and its state.
         row.accessibilityDelegate = object : View.AccessibilityDelegate() {
             override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
                 super.onInitializeAccessibilityNodeInfo(host, info)
                 info.className = Switch::class.java.name
                 info.isCheckable = true
-                info.isChecked = ramping.isChecked
+                info.isChecked = moduleSwitch.isChecked
             }
         }
     }

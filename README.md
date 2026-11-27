@@ -14,11 +14,11 @@ the ringtone in with its own code in the phone's call service.
 
 ## What the module does
 
-It has one switch, **Ringtone ramping**, on a Material 3 settings screen opened
+It has one switch, **Module status**, on a Material 3 settings screen opened
 by tapping the module in Vector's module list (the app has no launcher icon):
 
-- **On**: the ringtone fades in, as without the module.
-- **Off** (the default): calls ring at your set ring volume from the first ring.
+- **On** (the default): calls ring at your set ring volume from the first ring.
+- **Off**: the ringtone fades in, as without the module.
 
 Flipping the switch applies from the next incoming call, without a restart.
 Nothing else about ringing changes: vibration, silent and vibrate modes, VIP
@@ -40,7 +40,7 @@ contacts, Do Not Disturb and the ring volume itself work as before.
    preset to **System Framework**.
 3. Reboot.
 
-To undo, turn **Ringtone ramping** back on, or disable the module and reboot.
+To undo, turn **Module status** off, or disable the module and reboot.
 
 ### If the phone doesn't boot
 
@@ -88,13 +88,17 @@ from 0.06 otherwise). Stopping the ringer clears `mFadeUpUsed` again.
 The module is scoped to `system`. Vector reports every package loaded in that
 process, so the module waits for `com.android.server.telecom` in
 `onPackageReady` and hooks `handleRepeat` with the `PROTECTIVE` exception mode.
-When ramping is switched off, the hook sets `mFadeUpUsed` before ColorOS's
+While the switch is on, the hook sets `mFadeUpUsed` before ColorOS's
 method runs, so the fade-in never starts and the ringtone keeps its normal
 volume (1.0 of the ring stream volume). The rest of the method runs unchanged.
 
-The settings screen keeps the choice in Vector's remote preferences (group
-`settings`, key `ramp_off`), which Vector keeps in memory in system server and
-updates live. If they can't be read, the ringtone keeps fading in. Messages
+The settings screen saves the choice as a one-byte Vector remote file
+(`ramp_off`: `1` or `0`), and the hook reads it on every incoming call, so a
+change applies to the next call. Until the settings screen has saved a choice,
+the switch's default (on) applies; if Vector can't be asked, the ringtone keeps
+fading in. A remote file is used rather than Vector's remote preferences:
+system server reads those once, and Vector v2.2 stops sending it changes after
+it refreshes its module list during boot. Messages
 appear in the Vector module log, prefixed with the module's package name.
 
 ## Licence
