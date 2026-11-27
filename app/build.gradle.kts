@@ -66,4 +66,6 @@ dependencies {
     compileOnly("io.github.libxposed:api:102.0.0")
     // Lets the settings screen hand the user's choice to Vector.
     implementation("io.github.libxposed:service:102.0.0")
+    // Material 3 switch and top app bar for the settings screen.
+    implementation("com.google.android.material:material:1.14.0")
 }

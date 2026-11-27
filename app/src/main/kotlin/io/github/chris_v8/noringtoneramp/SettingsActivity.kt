@@ -3,38 +3,50 @@
 
 package io.github.chris_v8.noringtoneramp
 
-import android.app.Activity
-import android.graphics.Color
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.style.ForegroundColorSpan
-import android.text.style.RelativeSizeSpan
 import android.util.Log
-import android.widget.RadioButton
-import android.widget.RadioGroup
+import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.Switch
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.materialswitch.MaterialSwitch
 import io.github.libxposed.service.HookedTarget
 
 /** The module's only screen, opened from Vector's module list (the app has no launcher icon). */
-class SettingsActivity : Activity() {
+class SettingsActivity : AppCompatActivity() {
 
     private val handler = Handler(Looper.getMainLooper())
     private val onServiceChanged: () -> Unit = { showStatus() }
+    private lateinit var ramping: MaterialSwitch
     private lateinit var status: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Draw behind the status bar so it takes the screen's colour; the layout keeps clear of it.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
+        ramping = findViewById(R.id.ramping)
         status = findViewById(R.id.status)
 
-        findViewById<RadioButton>(R.id.leave_as_is).text = option(R.string.leave_as_is, R.string.leave_as_is_summary)
-        findViewById<RadioButton>(R.id.ramp_off).text = option(R.string.ramp_off, R.string.ramp_off_summary)
-        val choice = findViewById<RadioGroup>(R.id.choice)
-        choice.check(if (Choice.rampOff) R.id.ramp_off else R.id.leave_as_is)
-        choice.setOnCheckedChangeListener { _, id -> Choice.rampOff = id == R.id.ramp_off }
+        // The switch shows ColorOS's ramping: on means the ringtone fades in, as without the module.
+        ramping.isChecked = !Choice.rampOff
+        ramping.setOnCheckedChangeListener { _, isChecked -> Choice.rampOff = !isChecked }
+
+        val row = findViewById<View>(R.id.ramping_row)
+        row.setOnClickListener { ramping.toggle() }
+        // Screen readers announce the row as one switch with its title, both descriptions and its state.
+        row.accessibilityDelegate = object : View.AccessibilityDelegate() {
+            override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfo) {
+                super.onInitializeAccessibilityNodeInfo(host, info)
+                info.className = Switch::class.java.name
+                info.isCheckable = true
+                info.isChecked = ramping.isChecked
+            }
+        }
     }
 
     override fun onStart() {
@@ -76,19 +88,6 @@ class SettingsActivity : Activity() {
                 }
             },
         )
-    }
-
-    /** A radio button label: the option on the first line, a smaller grey explanation below it. */
-    private fun option(title: Int, summary: Int): CharSequence {
-        val attrs = theme.obtainStyledAttributes(intArrayOf(android.R.attr.textColorSecondary))
-        val secondary = attrs.getColor(0, Color.GRAY)
-        attrs.recycle()
-        val text = SpannableStringBuilder(getString(title)).append('\n')
-        val start = text.length
-        text.append(getString(summary))
-        text.setSpan(RelativeSizeSpan(0.85f), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        text.setSpan(ForegroundColorSpan(secondary), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-        return text
     }
 
     private companion object {

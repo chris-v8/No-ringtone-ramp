@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Material 3, light or dark with the system. Colours follow the wallpaper where Android supports it. -->
+    <style name="Theme.NoRingtoneRamp" parent="Theme.Material3.DayNight.NoActionBar" />
+</resources>

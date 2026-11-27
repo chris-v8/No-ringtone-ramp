@@ -9,6 +9,7 @@ import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import com.google.android.material.color.DynamicColors
 import io.github.libxposed.service.XposedService
 import io.github.libxposed.service.XposedServiceHelper
 import java.util.concurrent.CopyOnWriteArraySet
@@ -16,6 +17,8 @@ import java.util.concurrent.CopyOnWriteArraySet
 class SettingsApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        // Wallpaper-based Material 3 colours, where the phone supports them.
+        DynamicColors.applyToActivitiesIfAvailable(this)
         Choice.init(this)
     }
 }

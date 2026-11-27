@@ -2,13 +2,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="app_name">No ringtone ramp</string>
-    <string name="module_description">Lets incoming calls ring at your set ring volume straight away, instead of ColorOS starting the ringtone quietly and raising it over a few seconds. Scope: System Framework. Takes effect after a reboot; tap the module to choose.</string>
+    <string name="module_description">Lets incoming calls ring at your set ring volume straight away, instead of ColorOS starting the ringtone quietly and raising it over a few seconds. Scope: System Framework. Takes effect after a reboot; tap the module to switch ramping back on.</string>
 
-    <string name="intro">When a call comes in, ColorOS starts the ringtone quietly and raises it to your ring volume over a few seconds. Choose how incoming calls ring:</string>
-    <string name="leave_as_is">Leave the ringtone as is</string>
-    <string name="leave_as_is_summary">The ringtone fades in, like on a phone without this module.</string>
-    <string name="ramp_off">Turn ramping off</string>
-    <string name="ramp_off_summary">Calls ring at your set ring volume from the first ring.</string>
+    <string name="intro">When a call comes in, ColorOS starts the ringtone quietly and raises it to your ring volume over a few seconds.</string>
+    <string name="ramping">Ringtone ramping</string>
+    <string name="ramping_on_summary"><b>On:</b> the ringtone fades in, like on a phone without this module.</string>
+    <string name="ramping_off_summary"><b>Off:</b> calls ring at your set ring volume from the first ring.</string>
 
     <string name="status_active">The module is active. Your choice applies from the next incoming call.</string>
     <string name="status_connected">Connected to Vector. Your choice applies from the next incoming call.</string>

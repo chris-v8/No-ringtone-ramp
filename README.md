@@ -14,14 +14,13 @@ the ringtone in with its own code in the phone's call service.
 
 ## What the module does
 
-It has one setting, opened by tapping the module in Vector's module list (the
-app has no launcher icon):
+It has one switch, **Ringtone ramping**, on a Material 3 settings screen opened
+by tapping the module in Vector's module list (the app has no launcher icon):
 
-- **Leave the ringtone as is**: the ringtone fades in, as without the module.
-- **Turn ramping off** (the default): calls ring at your set ring volume from
-  the first ring.
+- **On**: the ringtone fades in, as without the module.
+- **Off** (the default): calls ring at your set ring volume from the first ring.
 
-Changing the setting applies from the next incoming call, without a restart.
+Flipping the switch applies from the next incoming call, without a restart.
 Nothing else about ringing changes: vibration, silent and vibrate modes, VIP
 contacts, Do Not Disturb and the ring volume itself work as before.
 
@@ -41,7 +40,7 @@ contacts, Do Not Disturb and the ring volume itself work as before.
    preset to **System Framework**.
 3. Reboot.
 
-To undo, choose "Leave the ringtone as is", or disable the module and reboot.
+To undo, turn **Ringtone ramping** back on, or disable the module and reboot.
 
 ### If the phone doesn't boot
 
@@ -89,7 +88,7 @@ from 0.06 otherwise). Stopping the ringer clears `mFadeUpUsed` again.
 The module is scoped to `system`. Vector reports every package loaded in that
 process, so the module waits for `com.android.server.telecom` in
 `onPackageReady` and hooks `handleRepeat` with the `PROTECTIVE` exception mode.
-When "Turn ramping off" is chosen, the hook sets `mFadeUpUsed` before ColorOS's
+When ramping is switched off, the hook sets `mFadeUpUsed` before ColorOS's
 method runs, so the fade-in never starts and the ringtone keeps its normal
 volume (1.0 of the ring stream volume). The rest of the method runs unchanged.
 
