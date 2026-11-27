@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- A bell with sound waves at full strength. Drawn inside the 66 dp safe zone of the 108 dp adaptive icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Bell: domed body with a flared rim, a knob on top and the clapper below. -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30a3.5,3.5 0,1 1,0 7a3.5,3.5 0,1 1,0 -7z M40,66L40,52A14,14 0,0 1,68 52L68,66L73,71L73,73L35,73L35,71Z M48.5,76A5.5,5.5 0,0 0,59.5 76Z" />
+    <!-- Sound waves on both sides, all the same strength. -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M77,44A15,15 0,0 1,77 64 M83,39A22,22 0,0 1,83 69 M31,44A15,15 0,0 0,31 64 M25,39A22,22 0,0 0,25 69"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+</vector>

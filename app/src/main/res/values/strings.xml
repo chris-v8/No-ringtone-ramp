@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="app_name">No ringtone ramp</string>
+    <string name="module_description">Lets incoming calls ring at your set ring volume straight away, instead of ColorOS starting the ringtone quietly and raising it over a few seconds. Scope: System Framework. Takes effect after a reboot; tap the module to choose.</string>
+
+    <string name="intro">When a call comes in, ColorOS starts the ringtone quietly and raises it to your ring volume over a few seconds. Choose how incoming calls ring:</string>
+    <string name="leave_as_is">Leave the ringtone as is</string>
+    <string name="leave_as_is_summary">The ringtone fades in, like on a phone without this module.</string>
+    <string name="ramp_off">Turn ramping off</string>
+    <string name="ramp_off_summary">Calls ring at your set ring volume from the first ring.</string>
+
+    <string name="status_active">The module is active. Your choice applies from the next incoming call.</string>
+    <string name="status_connected">Connected to Vector. Your choice applies from the next incoming call.</string>
+    <string name="status_restart">The module is turned on in Vector but hasn\'t loaded yet. Restart the phone once. Your choice is saved.</string>
+    <string name="status_stale">An older version of the module is running. Restart the phone to load this one. Your choice applies from the next incoming call either way.</string>
+    <string name="status_failed">Vector couldn\'t load the module. Restart the phone; if this stays, check the Vector logs.</string>
+    <string name="status_not_connected">Vector isn\'t connected to this app. Turn the module on in Vector, then restart the phone. Your choice is saved and used once the module is active.</string>
+</resources>
